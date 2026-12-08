@@ -1,0 +1,42 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: py${{ matrix.python-version }} / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.9", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      # One command per step: on Windows the default shell is PowerShell, which only
+      # checks the exit code of the last command in a multi-line block.
+      - name: Install
+        run: python -m pip install -e ".[dev]" ruff
+
+      - name: Lint (ruff)
+        run: ruff check --select E,F,W,B,UP,SIM --target-version py39 --line-length 130 cadcheck tests
+
+      - name: Tests (pytest)
+        run: python -m pytest -q
+
+      - name: CLI entry point
+        run: cadcheck --version

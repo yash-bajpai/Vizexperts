@@ -1,0 +1,6 @@
+case,photo,stencil,expected
+AI_sample_CAD/FG_00,BG_00_TestImage.png,24,MISSING
+AI_sample_CAD/FG_00,BG_00_TestImage.png,10,MISSING
+AI_sample_CAD/FG_00,BG_00_TestImage3.png,25,MISSING
+TestCase2/FG_00,BG_00.png,30,MISSING
+TestCase2/FG_00,BG_00.png,31,MISSING

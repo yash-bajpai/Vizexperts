@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cadcheck"
+version = "0.2.0"
+description = "Check an assembly photo against its CAD render: which bolts, nuts and washers are present or missing."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.22",
+    "opencv-python-headless>=4.6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+cadcheck = "cadcheck.cli:main"
+
+[tool.setuptools]
+packages = ["cadcheck"]

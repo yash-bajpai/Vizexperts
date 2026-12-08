@@ -1,0 +1,30 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "cadcheck: batch on AI_sample_CAD",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "cadcheck",
+      "args": ["batch", "${input:datasetFolder}", "--out", "results"],
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "cadcheck: run tests",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": ["-q"],
+      "console": "integratedTerminal"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "datasetFolder",
+      "type": "promptString",
+      "description": "Path to the AI_sample_CAD folder",
+      "default": "AI_sample_CAD"
+    }
+  ]
+}
